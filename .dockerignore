@@ -1,0 +1,8 @@
+**/bin
+**/obj
+**/data
+**/*.user
+.git
+*.json.key
+service-account*.json
+mobile

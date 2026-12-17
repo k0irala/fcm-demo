@@ -1,0 +1,28 @@
+# Render Blueprint - free web service built from the Dockerfile.
+# Render dashboard > New > Blueprint > pick this repo. It will prompt for the values marked sync:false.
+services:
+  - type: web
+    name: fcm-demo
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON   # whole service-account JSON (secret)
+        sync: false
+      - key: ADMIN_KEY                       # password for the send dashboard
+        generateValue: true
+      - key: FirebaseWeb__ApiKey
+        sync: false
+      - key: FirebaseWeb__AuthDomain
+        sync: false
+      - key: FirebaseWeb__ProjectId
+        sync: false
+      - key: FirebaseWeb__StorageBucket
+        sync: false
+      - key: FirebaseWeb__MessagingSenderId
+        sync: false
+      - key: FirebaseWeb__AppId
+        sync: false
+      - key: FirebaseWeb__VapidKey
+        sync: false

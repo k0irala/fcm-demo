@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FCM Push Demo</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <!-- iOS home-screen app settings -->
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="FCM Demo">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <header>
+      <img src="/icons/icon-192.png" alt="" width="40" height="40">
+      <div>
+        <h1>FCM Push Demo</h1>
+        <p class="muted">.NET + Firebase Cloud Messaging</p>
+      </div>
+    </header>
+
+    <div id="banner" class="banner" hidden></div>
+
+    <!-- Shown on iPhone when opened in Safari instead of from the home screen -->
+    <section id="ios-install" class="card" hidden>
+      <h2>Install on your iPhone first</h2>
+      <p>iOS only allows web push for apps added to the Home Screen (iOS 16.4 or later).</p>
+      <ol>
+        <li>Tap the <strong>Share</strong> button <span aria-hidden="true">⬆️</span> in Safari.</li>
+        <li>Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+        <li>Open <strong>FCM Demo</strong> from your Home Screen and come back to this page.</li>
+      </ol>
+    </section>
+
+    <section id="device-card" class="card">
+      <h2>1 · This device</h2>
+      <label>Device name
+        <input id="device-name" maxlength="60" autocomplete="off">
+      </label>
+      <button id="enable-btn" class="primary">Enable notifications</button>
+      <dl class="status">
+        <dt>Permission</dt><dd id="perm-status">–</dd>
+        <dt>Registered</dt><dd id="reg-status">no</dd>
+      </dl>
+      <details>
+        <summary>Show device ID</summary>
+        <textarea id="device-id" readonly rows="4"></textarea>
+        <button id="copy-btn" class="small">Copy</button>
+        <label class="inline"><input type="checkbox" id="legacy-token"> Use legacy FCM token instead of installation ID</label>
+      </details>
+    </section>
+
+    <section id="selftest-card" class="card">
+      <h2>2 · Test it (phone only)</h2>
+      <p class="muted">To test offline delivery: tap a delayed send, then close the app and turn on
+        <strong>Airplane Mode</strong>. Wait past the delay, turn Airplane Mode off → the notification arrives.</p>
+      <div class="row">
+        <button data-delay="0">Send now</button>
+        <button data-delay="30">In 30 s</button>
+        <button data-delay="60">In 60 s</button>
+        <button data-delay="120">In 2 min</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <details id="admin">
+        <summary><h2>3 · Send from dashboard (any browser)</h2></summary>
+        <p class="muted">Use this on your laptop while the phone is offline / locked.</p>
+        <label>Admin key <input id="admin-key" type="password" autocomplete="off" placeholder="ADMIN_KEY set on the server"></label>
+        <label>Send to
+          <select id="target"><option value="">All registered devices</option></select>
+        </label>
+        <button id="refresh-btn" class="small">Refresh device list</button>
+        <label>Title <input id="title" value="Hello from .NET 👋" maxlength="200"></label>
+        <label>Message <textarea id="body" rows="2" maxlength="1000">This came through Firebase Cloud Messaging.</textarea></label>
+        <label>Delay (seconds) <input id="delay" type="number" min="0" max="600" value="0"></label>
+        <button id="send-btn" class="primary">Send notification</button>
+      </details>
+    </section>
+
+    <section class="card">
+      <h2>Log</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
